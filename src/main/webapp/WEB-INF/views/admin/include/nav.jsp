@@ -1,27 +1,57 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
-<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %><%-- 세션의 로그인 아이디에 따라 메뉴를 구성한다. 메뉴 클릭 시 브라우저가 링크에 적힌 주소로 새 요청을 보낸다. --%>
 
+<%-- 브라우저가 /resources/css/admin/include/nav.css를 GET으로 요청한다. 스프링의 /resources/** 설정이 이 CSS 파일을 제공한다. --%>
 <link rel="stylesheet" href="<c:url value='/resources/css/admin/include/nav.css' />" type="text/css">
 
 
 	<nav>
-		<div id="nav_wrap">		
-			<div class="menu">			
-				<ul>
-					<li><a href="<c:url value='/admin/member/loginForm' />">로그인</a></li>
-					<li><a href="<c:url value='/admin/member/createAccountForm' />">회원가입</a></li>
-					<li><a href="">로그아웃</a></li>
-					<li><a href="">계정수정</a></li>
-					<li><a href="">관리자목록</a></li>
-					<li><a href="">대출도서</a></li>
-					<li><a href="">전체도서</a></li>
-					<li><a href="">희망도서(입고처리)</a></li>
-					<li><a href="">도서등록</a></li>
-				</ul>			
-			</div>
+		<div id="nav_wrap">
+		
+			<%-- getAttribute()가 현재 세션에서 로그인 컨트롤러가 저장한 키의 값을 읽는다. 값이 없으면 null이어서 아래쪽 비로그인 메뉴로 분기한다. --%><%
+				Object object = session.getAttribute("signInedAdminMemberId");
+				if (object != null) {
+			%>		
+					<div class="menu">			
+					<ul>
+						<%-- 로그아웃 링크 → GET /admin/member/logoutConfirm → logoutConfirm()이 세션을 종료 → /admin으로 리다이렉트. --%>
+						<li><a href="<c:url value='/admin/member/logoutConfirm' />">로그아웃</a></li>
+						<%-- 계정수정은 href가 비어 있어 현재 페이지 주소로 이동한다. 계정수정 전용 요청 경로는 아직 연결되지 않았다. --%>
+						<li><a href="">계정수정</a></li>
+						
+						<%-- 세션에 저장된 아이디가 조건에 맞을 때만 관리자 목록 링크를 화면에 포함한다. --%>
+						<c:if test="${signInedAdminMemberId eq 'super admin' }">
+							<%-- 관리자목록 링크 → GET /admin/member/listupAdmin → listupAdmin()이 관리자 목록을 조회 → listup_admins.jsp. --%>
+							<li><a href="<c:url value='/admin/member/listupAdmin' />">관리자목록</a></li>
+						</c:if>
+						
+						<%-- 아래 네 도서 메뉴는 모두 href가 비어 있어 현재 주소로 이동한다. 각각의 도서 기능에 연결하려면 해당 GET 주소가 필요하다. --%>
+						<li><a href="">대출도서</a></li>
+						<li><a href="">전체도서</a></li>
+						<li><a href="">희망도서(입고처리)</a></li>
+						<li><a href="">도서등록</a></li>
+					</ul>			
+				</div>
+			<%						
+				} else {
+			%>		
+				<div class="menu">			
+					<ul>
+						<%-- 로그인 링크 → GET /admin/member/loginForm → AdminMemberController.loginForm() → 로그인 양식(login_form.jsp). --%>
+						<li><a href="<c:url value='/admin/member/loginForm' />">로그인</a></li>
+						<%-- 회원가입 링크 → GET /admin/member/createAccountForm → AdminMemberController.createAccountForm() → 가입 양식(create_account_form.jsp). --%>
+						<li><a href="<c:url value='/admin/member/createAccountForm' />">회원가입</a></li>
+					</ul>			
+				</div>
+			<%		
+				}
+			%>
+				
+
 			
 			<div class="search">
+				<%-- 검색 폼이 제출되면 현재 페이지 주소로 GET을 보내며 입력한 책 이름은 b_name 매개변수로 전달된다. --%>
 				<form action="" method="get" name="search_book_form">
 				
 					<input type="text" name="b_name" placeholder="찾으시려는 책 이름을 입력하세요">

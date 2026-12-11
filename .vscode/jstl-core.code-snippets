@@ -1,0 +1,160 @@
+{
+  "JSTL c:catch": {
+    "scope": "html,jsp",
+    "prefix": [
+      "jstlcatch",
+      "c:catch"
+    ],
+    "body": [
+      "<c:catch var=\"${1:error}\">",
+      "\t$0",
+      "</c:catch>"
+    ]
+  },
+  "JSTL c:choose": {
+    "scope": "html,jsp",
+    "prefix": [
+      "jstlchoose",
+      "c:choose"
+    ],
+    "body": [
+      "<c:choose>",
+      "\t<c:when test=\"\\${${1:condition}}\">",
+      "\t\t$0",
+      "\t</c:when>",
+      "\t<c:otherwise>",
+      "\t</c:otherwise>",
+      "</c:choose>"
+    ]
+  },
+  "JSTL c:if": {
+    "scope": "html,jsp",
+    "prefix": [
+      "jstlif",
+      "c:if"
+    ],
+    "body": [
+      "<c:if test=\"\\${${1:condition}}\">",
+      "\t$0",
+      "</c:if>"
+    ]
+  },
+  "JSTL c:import": {
+    "scope": "html,jsp",
+    "prefix": [
+      "jstlimport",
+      "c:import"
+    ],
+    "body": [
+      "<c:import url=\"${1:url}\" />$0"
+    ]
+  },
+  "JSTL c:forEach": {
+    "scope": "html,jsp",
+    "prefix": [
+      "jstlforEach",
+      "c:forEach"
+    ],
+    "body": [
+      "<c:forEach var=\"${1:item}\" items=\"\\${${2:items}}\">",
+      "\t$0",
+      "</c:forEach>"
+    ]
+  },
+  "JSTL c:forTokens": {
+    "scope": "html,jsp",
+    "prefix": [
+      "jstlforTokens",
+      "c:forTokens"
+    ],
+    "body": [
+      "<c:forTokens var=\"${1:item}\" items=\"${2:items}\" delims=\",\">",
+      "\t$0",
+      "</c:forTokens>"
+    ]
+  },
+  "JSTL c:out": {
+    "scope": "html,jsp",
+    "prefix": [
+      "jstlout",
+      "c:out"
+    ],
+    "body": [
+      "<c:out value=\"\\${${1:value}}\" />$0"
+    ]
+  },
+  "JSTL c:otherwise": {
+    "scope": "html,jsp",
+    "prefix": [
+      "jstlotherwise",
+      "c:otherwise"
+    ],
+    "body": [
+      "<c:otherwise>",
+      "\t$0",
+      "</c:otherwise>"
+    ]
+  },
+  "JSTL c:param": {
+    "scope": "html,jsp",
+    "prefix": [
+      "jstlparam",
+      "c:param"
+    ],
+    "body": [
+      "<c:param name=\"${1:name}\" value=\"\\${${2:value}}\" />$0"
+    ]
+  },
+  "JSTL c:redirect": {
+    "scope": "html,jsp",
+    "prefix": [
+      "jstlredirect",
+      "c:redirect"
+    ],
+    "body": [
+      "<c:redirect url=\"${1:url}\" />$0"
+    ]
+  },
+  "JSTL c:remove": {
+    "scope": "html,jsp",
+    "prefix": [
+      "jstlremove",
+      "c:remove"
+    ],
+    "body": [
+      "<c:remove var=\"${1:name}\" />$0"
+    ]
+  },
+  "JSTL c:set": {
+    "scope": "html,jsp",
+    "prefix": [
+      "jstlset",
+      "c:set"
+    ],
+    "body": [
+      "<c:set var=\"${1:name}\" value=\"\\${${2:value}}\" />$0"
+    ]
+  },
+  "JSTL c:url": {
+    "scope": "html,jsp",
+    "prefix": [
+      "jstlurl",
+      "c:url"
+    ],
+    "body": [
+      "<c:url value=\"${1:/path}\" />$0"
+    ]
+  },
+  "JSTL c:when": {
+    "scope": "html,jsp",
+    "prefix": [
+      "jstlwhen",
+      "c:when"
+    ],
+    "body": [
+      "<c:when test=\"\\${${1:condition}}\">",
+      "\t$0",
+      "</c:when>"
+    ]
+  }
+}

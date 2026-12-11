@@ -3,18 +3,18 @@ section {
 }
 
 #section_wrap {
-    width: 1200px;
+    max-width: 1200px;
     margin: 0 auto;
 }
 
 #section_wrap div.word {
-    width: 1024px;
+    max-width: 1024px;
     margin: 0 auto;
     text-align: center;
 }
 
 #section_wrap div.create_account_form {
-    width: 1024px;
+    max-width: 1024px;
     margin: 0 auto;
     text-align: center;
 }
@@ -40,7 +40,7 @@ section {
 }
 
 #section_wrap div.login {
-    width: 1024;
+    max-width: 1024px;
     margin: 50px auto;
     text-align: center;
 }

@@ -1,0 +1,18 @@
+{
+    "files.associations":  {
+                               "*.jsp":  "html"
+                           },
+    "html.customData":  [
+                            ".vscode/jstl-core.json"
+                        ],
+    "[html]":  {
+                   "editor.snippetSuggestions":  "top",
+                   "editor.suggest.showSnippets":  true,
+                   "editor.tabCompletion":  "on",
+                   "editor.quickSuggestions":  {
+                                                   "comments":  "off",
+                                                   "other":  "on",
+                                                   "strings":  "off"
+                                               }
+               }
+}

@@ -1,0 +1,199 @@
+{
+  "version": 1.1,
+  "tags": [
+    {
+      "name": "c:catch",
+      "attributes": [
+        {
+          "name": "var"
+        }
+      ]
+    },
+    {
+      "name": "c:choose",
+      "attributes": []
+    },
+    {
+      "name": "c:if",
+      "attributes": [
+        {
+          "name": "test"
+        },
+        {
+          "name": "var"
+        },
+        {
+          "name": "scope"
+        }
+      ]
+    },
+    {
+      "name": "c:import",
+      "attributes": [
+        {
+          "name": "url"
+        },
+        {
+          "name": "var"
+        },
+        {
+          "name": "scope"
+        },
+        {
+          "name": "varReader"
+        },
+        {
+          "name": "context"
+        },
+        {
+          "name": "charEncoding"
+        }
+      ]
+    },
+    {
+      "name": "c:forEach",
+      "attributes": [
+        {
+          "name": "items"
+        },
+        {
+          "name": "begin"
+        },
+        {
+          "name": "end"
+        },
+        {
+          "name": "step"
+        },
+        {
+          "name": "var"
+        },
+        {
+          "name": "varStatus"
+        }
+      ]
+    },
+    {
+      "name": "c:forTokens",
+      "attributes": [
+        {
+          "name": "items"
+        },
+        {
+          "name": "delims"
+        },
+        {
+          "name": "begin"
+        },
+        {
+          "name": "end"
+        },
+        {
+          "name": "step"
+        },
+        {
+          "name": "var"
+        },
+        {
+          "name": "varStatus"
+        }
+      ]
+    },
+    {
+      "name": "c:out",
+      "attributes": [
+        {
+          "name": "value"
+        },
+        {
+          "name": "default"
+        },
+        {
+          "name": "escapeXml"
+        }
+      ]
+    },
+    {
+      "name": "c:otherwise",
+      "attributes": []
+    },
+    {
+      "name": "c:param",
+      "attributes": [
+        {
+          "name": "name"
+        },
+        {
+          "name": "value"
+        }
+      ]
+    },
+    {
+      "name": "c:redirect",
+      "attributes": [
+        {
+          "name": "url"
+        },
+        {
+          "name": "context"
+        }
+      ]
+    },
+    {
+      "name": "c:remove",
+      "attributes": [
+        {
+          "name": "var"
+        },
+        {
+          "name": "scope"
+        }
+      ]
+    },
+    {
+      "name": "c:set",
+      "attributes": [
+        {
+          "name": "var"
+        },
+        {
+          "name": "value"
+        },
+        {
+          "name": "target"
+        },
+        {
+          "name": "property"
+        },
+        {
+          "name": "scope"
+        }
+      ]
+    },
+    {
+      "name": "c:url",
+      "attributes": [
+        {
+          "name": "var"
+        },
+        {
+          "name": "scope"
+        },
+        {
+          "name": "value"
+        },
+        {
+          "name": "context"
+        }
+      ]
+    },
+    {
+      "name": "c:when",
+      "attributes": [
+        {
+          "name": "test"
+        }
+      ]
+    }
+  ]
+}

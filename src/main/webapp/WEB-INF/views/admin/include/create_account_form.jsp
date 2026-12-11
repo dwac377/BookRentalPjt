@@ -1,9 +1,9 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
-    pageEncoding="UTF-8"%>
+    pageEncoding="UTF-8"%><%-- 가입 화면의 버튼이 호출하는 입력 검사 함수다. 필요한 값을 확인한 뒤 폼을 서버로 제출한다. --%>
 
 <script>
 
-    function createAccountForm() {
+    <%-- value로 입력한 문자열을 읽어 비밀번호 확인값까지 비교한다. 잘못된 항목은 alert()로 알리고 focus()로 다시 입력할 위치를 지정한다. --%>function createAccountForm() {
         console.log('createAccountForm')
 
         let form = document.create_account_form;
@@ -48,6 +48,7 @@
             alert('관리자 전화번호를 입력하세요')
             form.a_m_phone.focus();
         } else {
+            <%-- 입력 검사를 통과했다. 브라우저가 폼의 action 주소로 method에 지정된 방식의 요청을 보낸다. --%>
             form.requestSubmit();
         }
     }

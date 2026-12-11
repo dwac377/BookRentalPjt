@@ -1,13 +1,14 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
 
-<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %><%-- 관리자 가입 정보를 입력받는다. 각 입력 요소의 name은 서버가 DTO에 값을 담을 때 사용할 이름이다. --%>
 <!DOCTYPE html>
 <html>
 <head>
 <meta charset="UTF-8">
 
 <jsp:include page="../../include/title.jsp"></jsp:include>
+<%-- 브라우저가 /resources/css/admin/create_account_form.css를 GET으로 요청한다. 스프링의 /resources/** 설정이 이 CSS 파일을 제공한다. --%>
 <link rel="stylesheet" href="<c:url value='/resources/css/admin/create_account_form.css' />" type="text/css">	
 <jsp:include page="../include/create_account_form.jsp" />
 
@@ -25,6 +26,7 @@
 			</div>
 
 			<div class="create_account_form">
+				<%-- 이 폼의 action과 method를 합치면 POST /admin/member/createAccountConfirm이다. AdminMemberController.createAccountConfirm()이 가입 결과 화면을 선택한다. --%>
 				<form 
 				action="<c:url value='/admin/member/createAccountConfirm' />" 
 				method="post" 
@@ -52,7 +54,8 @@
 			</div>
 
 			<div class="login">
-				<a href="<c:url value='/admin/member/loginForm'/>"></a>
+				<%-- 로그인 링크 → GET /admin/member/loginForm → AdminMemberController.loginForm() → 로그인 양식(login_form.jsp). --%>
+				<a href="<c:url value='/admin/member/loginForm'/>">로그인</a>
 			</div>
 		</div>
 	</section>
