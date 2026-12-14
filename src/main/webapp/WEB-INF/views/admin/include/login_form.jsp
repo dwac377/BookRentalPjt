@@ -3,7 +3,7 @@
 
 <script>
 
-    <%-- document.login_form으로 이름이 login_form인 폼을 찾는다. alert()는 누락을 알리고 focus()는 해당 입력칸으로 커서를 옮긴다. --%>function loginForm() {
+    function loginForm() {
         console.log('login_form()')
 
         let form = document.login_form;
@@ -16,7 +16,7 @@
             form.a_m_pw.focus();
 
         } else {
-            <%-- 입력 검사를 통과했다. 브라우저가 폼의 action 주소로 method에 지정된 방식의 요청을 보낸다. --%>
+
             form.requestSubmit();
         }
     }

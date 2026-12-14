@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.ModelAndView;
 
 /**
  * 관리자 계정 관련 HTTP 요청을 받는다. 폼에서 받은 값을 서비스에 넘기고, 결과에 따라 화면이나 이동할 주소를 반환한다.
@@ -145,14 +146,8 @@ public class AdminMemberController {
 		
 		return nextPage;
 	}
-	
-	/**
-	 * 관리자 목록을 서비스에서 받아 모델의 adminMemberDtos에 담는다. 목록 JSP가 이 이름으로 행을 꺼내 표를 그린다.
-	 *
-	 * <p>nav.jsp의 관리자목록 링크와 승인 처리 후 리다이렉트가 모두 GET /admin/member/listupAdmin으로 들어온다. 조회한 목록은 listup_admins.jsp에서 표시한다.</p>
-	 * @param model 이번 요청에서 컨트롤러의 데이터를 JSP로 전달하는 스프링 객체
-	 * @return 관리자 목록 JSP의 뷰 이름
-	 */
+	/*
+	Model 사용
 	@GetMapping("listupAdmin")
 	public String listupAdmin(Model model) {
 		
@@ -166,12 +161,33 @@ public class AdminMemberController {
 		model.addAttribute("adminMemberDtos", adminMemberDtos);
 		
 		return nextPage;
+	} 
+	*/
+	
+//	ModelAndView 사용
+//	Model : 서버에서 클라이언트로 데이터만 전송할 때
+//	ModelAndView : 서버에서 클라이언트로 데이터와 뷰까지 담당할 때
+	@GetMapping("listupAdmin")
+	public ModelAndView listupAdmin() {
+		
+		System.out.println(CLASS_NAME.concat("listupAdmin()"));
+		
+		String nextPage = "admin/member/listup_admins";
+		
+		List<AdminMemberDto> adminMemberDtos = adminMemberService.listupAdmin();
+		
+		ModelAndView modelAndView = new ModelAndView();
+		modelAndView.setViewName(nextPage);
+		modelAndView.addObject("adminMemberDtos", adminMemberDtos);
+		
+		return modelAndView;
 	}
 	
 	/**
 	 * 링크의 a_m_no 요청 값을 정수로 받아 해당 계정의 승인을 요청한다. 목록 주소로 리다이렉트해 최신 데이터를 다시 읽는다.
 	 *
-	 * <p>listup_admins.jsp의 승인처리 링크 → GET /admin/member/setAdminApproval?a_m_no=관리자번호 → 승인 처리 → GET /admin/member/listupAdmin.</p>
+	 * <p>listup_admins.jsp의 승인처리 링크 → GET /admin/member/setAdminApproval?a_m_no=관리자번호 
+	 * → 승인 처리 → GET /admin/member/listupAdmin.</p>
 	 * @param a_m_no 승인 링크의 쿼리 매개변수에서 읽은 관리자 번호
 	 * @return 승인 처리 후 목록을 다시 조회하도록 하는 리다이렉트 문자열
 	 */
@@ -186,6 +202,64 @@ public class AdminMemberController {
 		adminMemberService.setAdminApproval(a_m_no);
 		
 		return nextPage;
+	}
+	
+	@GetMapping("midifyAccountForm")
+	public String midifyAccountForm(HttpSession session, Model model) {
+		System.out.println(CLASS_NAME.concat("midifyAccountForm()"));
+		
+		String nextPage = "/admin/member/modify_account_form";
+		
+		Object object = session.getAttribute("signInedAdminMemberId");
+		
+		AdminMemberDto signInedAdmintMemberDto =
+				adminMemberService.midifyAccountForm(String.valueOf(object));
+		
+		model.addAttribute("signInedAdmintMemberDto", signInedAdmintMemberDto);
+		
+		return nextPage;
+	}
+	
+	@PostMapping("modifyAccountConfirm")
+	public String modifyAccountConfirm(AdminMemberDto dto) {
+		
+		System.out.println(CLASS_NAME.concat("modifyAccountConfirm()"));
+		
+		String nextPage = "admin/member/modify_account_ok";
+		
+		int result = adminMemberService.modifyAccountConfirm(dto);
+		
+		if (result <= 0) 
+			nextPage = "admin/member/modify_account_ng";
+		
+		return nextPage;
+				
+	}
+	
+	@GetMapping("findPasswordForm")
+	public String findPasswordForm() {
+		
+		System.out.println(CLASS_NAME.concat("findPasswordForm()"));
+		
+		String nextPage = "admin/member/find_password_form";
+		
+		return nextPage;
+	}
+	
+	@PostMapping("/findPasswordConfirm")
+	public String findPasswordConfirm(AdminMemberDto dto) {
+		
+		System.out.println(CLASS_NAME.concat("findPasswordForm()"));
+		
+		String nextPage = "admin/member/find_password_ok";
+		int result = adminMemberService.findPasswordConfirm(dto);
+		
+		if (result <= 0) {
+			nextPage = "admin/member/find_password_ng";
+		}
+		
+		return nextPage;
+		
 	}
 	
 	

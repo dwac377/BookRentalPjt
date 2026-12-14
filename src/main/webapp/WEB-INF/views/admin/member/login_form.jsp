@@ -41,7 +41,7 @@
 			</div>
 
 			<div class="others login">
-				<%-- 비밀번호 찾기 링크는 GET /admin/member/findPasswordForm을 요청한다. 현재 프로젝트에는 이 주소를 받는 컨트롤러 매핑이 없다. --%>
+				
 				<a href="<c:url value='/admin/member/findPasswordForm' />">비밀번호 찾기</a>
 				<%-- 회원가입 링크 → GET /admin/member/createAccountForm → AdminMemberController.createAccountForm() → 가입 양식(create_account_form.jsp). --%>
 				<a href="<c:url value='/admin/member/createAccountForm' />">회원가입</a>

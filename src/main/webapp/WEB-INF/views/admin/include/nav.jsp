@@ -17,8 +17,8 @@
 					<ul>
 						<%-- 로그아웃 링크 → GET /admin/member/logoutConfirm → logoutConfirm()이 세션을 종료 → /admin으로 리다이렉트. --%>
 						<li><a href="<c:url value='/admin/member/logoutConfirm' />">로그아웃</a></li>
-						<%-- 계정수정은 href가 비어 있어 현재 페이지 주소로 이동한다. 계정수정 전용 요청 경로는 아직 연결되지 않았다. --%>
-						<li><a href="">계정수정</a></li>
+						
+						<li><a href="<c:url value='/admin/member/midifyAccountForm' />">계정수정</a></li>
 						
 						<%-- 세션에 저장된 아이디가 조건에 맞을 때만 관리자 목록 링크를 화면에 포함한다. --%>
 						<c:if test="${signInedAdminMemberId eq 'super admin' }">

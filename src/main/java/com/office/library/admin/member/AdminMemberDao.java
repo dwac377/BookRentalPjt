@@ -4,6 +4,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Vector;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -14,6 +15,7 @@ import org.springframework.stereotype.Repository;
 /** SQL을 실행해 관리자 테이블을 읽고 쓴다. 조회한 행은 DTO로, 변경 결과는 처리한 행 수로 돌려준다. */
 @Repository
 public class AdminMemberDao {
+
 	
 	
 	
@@ -297,6 +299,151 @@ public class AdminMemberDao {
 			
 			// a_m_no를 WHERE의 ?에 연결한다. 반환되는 정수는 드라이버가 보고한 행 수이며 서비스가 승인 결과를 판단할 때 쓴다.
 			result = jdbcTemplate.update(sql, a_m_no);
+			
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		
+		return result;
+	}
+
+	public AdminMemberDto selectAdminMemberByAMid(String a_m_id) {
+		
+		System.out.println(CLASS_NAME.concat("selectAdminMemberByAMid()"));
+		
+		String sql = "select * from tbl_admin_member"
+					+ " where a_m_id = ?";
+		
+		List<AdminMemberDto> adminMemberDtos = new Vector<AdminMemberDto>();
+		
+		try {
+			
+			adminMemberDtos = jdbcTemplate.query(sql, new RowMapper<AdminMemberDto>() {
+				@Override
+				@Nullable
+				public AdminMemberDto mapRow(ResultSet rs, int rowNum) throws SQLException {
+					AdminMemberDto dto = new AdminMemberDto();
+					
+					// 안쪽의 JDBC getInt()/getString()이 현재 행의 열 값을 읽고, 바깥쪽 DTO setter가 그 값을 자바 객체의 필드에 저장한다.
+					dto.setA_m_no(rs.getInt("a_m_no"));
+					dto.setA_m_approval(rs.getInt("a_m_approval"));
+					dto.setA_m_id(rs.getString("a_m_id"));
+					dto.setA_m_pw(rs.getString("a_m_pw"));
+					dto.setA_m_name(rs.getString("a_m_name"));
+					dto.setA_m_gender(rs.getString("a_m_gender"));
+					dto.setA_m_part(rs.getString("a_m_part"));
+					dto.setA_m_position(rs.getString("a_m_position"));
+					dto.setA_m_mail(rs.getString("a_m_mail"));
+					dto.setA_m_phone(rs.getString("a_m_phone"));
+					dto.setA_m_reg_date(rs.getString("a_m_reg_date"));
+					dto.setA_m_mod_date(rs.getString("a_m_mod_date"));
+					
+					return dto;
+				}}, a_m_id);
+			
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		
+		return adminMemberDtos.size() > 0 ? adminMemberDtos.get(0) : null;
+	}
+
+	public int updateMemberByAMNo(AdminMemberDto dto) {
+		System.out.println(CLASS_NAME.concat("updateMemberByAMNo()"));
+		
+		int result = -1;
+		
+		String sql = "update tbl_admin_member "
+				+ "set "
+				+ "a_m_pw = ?, "
+				+ "a_m_name = ?, "
+				+ "a_m_gender = ?, "
+				+ "a_m_part = ?, "
+				+ "a_m_position = ?, "
+				+ "a_m_mail = ?, "
+				+ "a_m_phone = ? "
+				+ "where "
+				+ "a_m_no = ?";
+		
+		try {
+				result = jdbcTemplate.update(sql, 
+					dto.getA_m_pw(),
+					dto.getA_m_name(),
+					dto.getA_m_gender(),
+					dto.getA_m_part(),
+					dto.getA_m_position(),
+					dto.getA_m_mail(),
+					dto.getA_m_phone(),
+					dto.getA_m_no());
+			
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		
+		return result;
+	}
+
+	public AdminMemberDto selectAdminMidAndMNameAndMMail(String a_m_id, String a_m_name, String a_m_mail) {
+		
+		System.out.println(CLASS_NAME.concat("selectAdminMidAndMNameAndMMail()"));
+		
+		String sql = "select * from "
+				+ "tbl_admin_member "
+				+ "where "
+				+ "a_m_id = ? "
+				+ "and "
+				+ "a_m_name = ? "
+				+ "and "
+				+ "a_m_mail = ?";
+		
+			List<AdminMemberDto> adminMemberDtos = new Vector<AdminMemberDto>();
+		
+		try {
+			
+			adminMemberDtos = jdbcTemplate.query(sql, new RowMapper<AdminMemberDto>() {
+				@Override
+				@Nullable
+				public AdminMemberDto mapRow(ResultSet rs, int rowNum) throws SQLException {
+					AdminMemberDto dto = new AdminMemberDto();
+					
+					// 안쪽의 JDBC getInt()/getString()이 현재 행의 열 값을 읽고, 바깥쪽 DTO setter가 그 값을 자바 객체의 필드에 저장한다.
+					dto.setA_m_no(rs.getInt("a_m_no"));
+					dto.setA_m_approval(rs.getInt("a_m_approval"));
+					dto.setA_m_id(rs.getString("a_m_id"));
+					dto.setA_m_pw(rs.getString("a_m_pw"));
+					dto.setA_m_name(rs.getString("a_m_name"));
+					dto.setA_m_gender(rs.getString("a_m_gender"));
+					dto.setA_m_part(rs.getString("a_m_part"));
+					dto.setA_m_position(rs.getString("a_m_position"));
+					dto.setA_m_mail(rs.getString("a_m_mail"));
+					dto.setA_m_phone(rs.getString("a_m_phone"));
+					dto.setA_m_reg_date(rs.getString("a_m_reg_date"));
+					dto.setA_m_mod_date(rs.getString("a_m_mod_date"));
+					
+					return dto;
+				}}, a_m_id, a_m_name, a_m_mail);
+			
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		
+		return adminMemberDtos.size() > 0 ? adminMemberDtos.get(0) : null;
+	}
+
+	public int updatePassword(String a_m_id, String encodedNewPassword) {
+		
+		System.out.println(CLASS_NAME.concat("updatePassword()"));
+		
+		String sql = "update tbl_admin_member"
+				+ " set "
+				+ "a_m_pw = ? "
+				+ "where"
+				+ " a_m_id = ?";
+		int result = -1;
+		
+		try {
+			
+			result = jdbcTemplate.update(sql, encodedNewPassword, a_m_id);
 			
 		} catch (Exception e) {
 			e.printStackTrace();
