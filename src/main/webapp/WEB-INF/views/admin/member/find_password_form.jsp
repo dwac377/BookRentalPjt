@@ -43,7 +43,7 @@
 
 			<div class="others">				
 				<a href="<c:url value='/admin/member/createAccountForm' />">회원가입</a>				
-				<a href="<c:url value='/admin/member/loginForm' />">로그인>
+				<a href="<c:url value='/admin/member/loginForm' />">로그인></a>
 			</div>
 		</div>
 	</section>

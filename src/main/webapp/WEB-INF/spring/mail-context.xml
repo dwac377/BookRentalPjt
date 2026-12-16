@@ -9,8 +9,8 @@
       		
       		<property name="host" value="smtp.gmail.com" />
       		<property name="port" value="587" />
-      		<property name="username" value="#{systemEnvironment['BOOK_RENTAL_SMTP_USERNAME']}" />
-      		<property name="password" value="#{systemEnvironment['BOOK_RENTAL_SMTP_PASSWORD']}" />
+      		<property name="username" value="dwac377@gmail.com" />
+      		<property name="password" value="tkiiefrqyfbtqlvo" />
       		<property name="javaMailProperties">
       			<props>
       				<prop key="mail.smtp.auth">true</prop>

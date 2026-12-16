@@ -1,9 +1,11 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
-<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %><%-- 세션의 로그인 아이디에 따라 메뉴를 구성한다. 메뉴 클릭 시 브라우저가 링크에 적힌 주소로 새 요청을 보낸다. --%>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 
 <%-- 브라우저가 /resources/css/admin/include/nav.css를 GET으로 요청한다. 스프링의 /resources/** 설정이 이 CSS 파일을 제공한다. --%>
 <link rel="stylesheet" href="<c:url value='/resources/css/admin/include/nav.css' />" type="text/css">
+
+<jsp:include page="./nav_sj.jsp" />
 
 
 	<nav>
@@ -30,7 +32,7 @@
 						<li><a href="">대출도서</a></li>
 						<li><a href="">전체도서</a></li>
 						<li><a href="">희망도서(입고처리)</a></li>
-						<li><a href="">도서등록</a></li>
+						<li><a href="<c:url value="/book/admin/registerBookForm" />">도서등록</a></li>
 					</ul>			
 				</div>
 			<%						
@@ -51,8 +53,7 @@
 
 			
 			<div class="search">
-				<%-- 검색 폼이 제출되면 현재 페이지 주소로 GET을 보내며 입력한 책 이름은 b_name 매개변수로 전달된다. --%>
-				<form action="" method="get" name="search_book_form">
+				<form action="<c:url value="/book/admin/searchBookConfirm" />" method="get" name="search_book_form">
 				
 					<input type="text" name="b_name" placeholder="찾으시려는 책 이름을 입력하세요">
 					<input type="button" name="search" value="검색하기" onclick="searchBookForm();">
