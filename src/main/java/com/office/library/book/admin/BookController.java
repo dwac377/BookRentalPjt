@@ -2,6 +2,8 @@ package com.office.library.book.admin;
 
 import java.util.List;
 
+import javax.servlet.http.HttpSession;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -105,6 +107,79 @@ public class BookController {
 		modelAndView.addObject("bookDto", bookDto);
 		
 		return modelAndView;
+	}
+	
+	@GetMapping("/modifyBookForm")
+	public String modifyBookForm(
+			@RequestParam int b_no, 
+			Model model,
+			HttpSession session) {
+		System.out.println(CLASS_NAME.concat("modifyBookForm()"));
 		
+		String nextPage = "admin/book/admin/modify_book_form";
+		
+		Object object = session.getAttribute("signInedAdminMemberId");
+		
+		if (object == null) 
+			return "redirect:/admin/member/loginForm";
+		
+		
+		BookDto bookDto = bookService.modifyBookForm(b_no);
+		
+		model.addAttribute("bookDto", bookDto);
+		
+		return nextPage;
+		
+	}
+
+	
+	
+	@SuppressWarnings("null")
+	@PostMapping("/modifyBookConfirm")
+	public String modifyBookConfirm(
+			BookDto dto,
+			@RequestParam("file") MultipartFile file) {
+		
+		System.out.println(CLASS_NAME.concat("modifyBookConfirm()"));
+		
+		String nextPage = "admin/book/admin/modify_book_ok";
+		
+//		save file
+		if (!file.getOriginalFilename().equals("")) {			
+			String savedFileName = fileService.upload(file);
+			
+			if (savedFileName != null) {
+				dto.setB_thumbnail(savedFileName);
+			}
+		}
+		
+//		to service
+		int result = bookService.modifyBookConfirm(dto);
+		
+		if (result == BookService.BOOK_MODIFY_FALL) 			
+			nextPage = "admin/book/admin/modify_book_ng";
+		
+		
+		
+		return nextPage;
+	}
+	
+	@GetMapping("/deleteBookConfirm")
+	public String deleteBookConfirm(
+			HttpSession session,
+			@RequestParam int b_no) {
+		
+		System.out.println(CLASS_NAME.concat("deleteBookConfirm()"));
+		
+		System.out.println("b_no:" + b_no);
+		
+		Object object = session.getAttribute("signInedAdminMemberId");
+		
+		if (object == null) 
+			return "redirect:/admin/member/loginForm";
+		
+		String nextPage = "admin/book/admin/delete_book_ok";
+		
+		return nextPage;
 	}
 }

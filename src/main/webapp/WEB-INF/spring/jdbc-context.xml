@@ -6,6 +6,11 @@
        https://www.springframework.org/schema/beans/spring-beans.xsd">
        
        
+      <!-- 단일 [client] 섹션의 로컬 MySQL 설정을 사용합니다. -->
+      <bean id="mysqlClient" class="org.springframework.beans.factory.config.PropertiesFactoryBean">
+          <property name="location" value="file:${user.home}/songPjt/Linux-Java-Tools/db/dev.cnf"/>
+      </bean>
+
       <!-- 빛CP -->
       <bean 
 	      id="dataSource"
@@ -21,10 +26,10 @@
 	      	 value="jdbc:mysql://127.0.0.1:3306/db_library"/>
 	     <property 
 	     	name="username"
-	     	value="root"/>
+                value="#{mysqlClient['user']}"/>
 	     <property 
 	     	name="password"
-	     	value="1234"/>
+                value="#{mysqlClient['password']}"/>
 	     	
 	     <!-- Connection pool 설정 -->	     
 	     <!-- 최대 커넥션 개수 -->

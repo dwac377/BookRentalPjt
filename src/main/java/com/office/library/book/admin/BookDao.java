@@ -157,5 +157,52 @@ public class BookDao {
 		
 		return bookDtos.size() > 0 ? bookDtos.get(0) : null;
 	}
+	public int updateBook(BookDto dto) {
+		System.out.println(CLASS_NAME.concat("updateBook()"));
+		
+		List<String> args = new ArrayList<String>();
+		
+		String sql = "update tbl_book set ";
+		
+		if (dto.getB_thumbnail() != null) {
+			sql += "b_thumbnail=?, ";
+			args.add(dto.getB_thumbnail());
+		}
+		
+		sql += "b_name=?, ";
+		args.add(dto.getB_name());
+		sql += "b_author=?, ";
+		args.add(dto.getB_author());
+		sql += "b_publisher=?, ";
+		args.add(dto.getB_publisher());
+		sql += "b_publish_year=?, ";
+		args.add(dto.getB_publish_year());
+		sql += "b_isbn=?, ";
+		args.add(dto.getB_isbn());
+		sql += "b_call_number=?, ";
+		args.add(dto.getB_call_number());
+		sql += "b_rental_able=? ";
+//		int와 string이 붙으면 int는 문자열화된다.
+		args.add(dto.getB_rental_able() + "");
+//		args.add(String.valueOf(dto.getB_rental_able()));
+//		args.add(Integer.toString(dto.getB_rental_able()));
+		
+		sql += "where b_no = ?";
+		args.add(dto.getB_no() + "");
+		
+		int result = -1;
+		
+		try {
+			
+			result = jdbcTemplate.update(sql, args.toArray());
+			
+		} catch (Exception e) {
+			
+			e.printStackTrace();
+		}
+		
+		return result;
+
+	}
 
 }

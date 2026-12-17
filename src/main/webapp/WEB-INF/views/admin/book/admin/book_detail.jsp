@@ -11,6 +11,8 @@
 
 <link rel="stylesheet" href="<c:url value='/resources/css/admin/book_detail.css' />" type="text/css">	
 
+<jsp:include page="../../include/book_detail.jsp" />
+
 </head>
 <body>
 
@@ -58,7 +60,20 @@
 							</tr>
 							<tr>
 								<td>대출여부</td>
-								<td>${bookDto.b_rental_able}</td>
+								<td>
+									<c:choose>
+										<c:when test="${bookDto.b_rental_able eq '0'}">
+											대출 가능											
+										</c:when>
+										<c:when test="${bookDto.b_rental_able eq '1'}">
+											대출 불가											
+										</c:when>
+
+										<c:otherwise>
+											대출 불가
+										</c:otherwise>
+									</c:choose>
+								</td>
 							</tr>
 							<tr>
 								<td>등록일</td>
@@ -66,11 +81,23 @@
 							</tr>
 							<tr>
 								<td>수정일</td>
-								<td>${bookDtob.b_mod_date}</td>
+								<td>${bookDto.b_mod_date}</td>
 							</tr>
 						</table>
 					</li>
 				</ul>
+			</div>
+
+			<div class="buttons">
+				<c:url value="/book/admin/modifyBookForm" var="modify_url">
+					<c:param name="b_no" value="${bookDto.b_no}" />
+				</c:url>
+				<a class="modify_book_button" href="${modify_url}">수정</a>
+
+				<c:url value="/book/admin/deleteBookConfirm" var="delete_url">
+					<c:param name="b_no" value="${bookDto.b_no}" />
+				</c:url>
+				<a class="delete_book_button" href="#none" onclick="deleteBook(${bookDto.b_no});">삭제</a>
 			</div>
 
 		</div>

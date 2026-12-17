@@ -120,27 +120,45 @@ public class AdminMemberController {
 //	Model : 서버에서 클라이언트로 데이터만 전송할 때
 //	ModelAndView : 서버에서 클라이언트로 데이터와 뷰까지 담당할 때
 	@GetMapping("listupAdmin")
-	public ModelAndView listupAdmin() {
+	public ModelAndView listupAdmin(HttpSession session) {
 		
 		System.out.println(CLASS_NAME.concat("listupAdmin()"));
 		
 		String nextPage = "admin/member/listup_admins";
 		
+		ModelAndView modelAndView = new ModelAndView();
+		
+		Object object = session.getAttribute("signInedAdminMemberId");
+		
+		if (object == null) {
+			modelAndView.setViewName("redirect:/admin/member/loginForm");
+			return modelAndView;
+		}
+		
 		List<AdminMemberDto> adminMemberDtos = adminMemberService.listupAdmin();
 		
-		ModelAndView modelAndView = new ModelAndView();
 		modelAndView.setViewName(nextPage);
-		modelAndView.addObject("adminMemberDtos", adminMemberDtos);
+		modelAndView.addObject("adminMemberDtos", adminMemberDtos);		
+		
 		
 		return modelAndView;
 	}
 	
 	@GetMapping("setAdminApproval")
-	public String setAdminApproval(@RequestParam("a_m_no") int a_m_no) {
+	public String setAdminApproval(
+			@RequestParam("a_m_no") int a_m_no,
+			HttpSession session) {
 		
 		System.out.println(CLASS_NAME.concat("setAdminApproval()"));
 		
 		String nextPage = "redirect:/admin/member/listupAdmin";
+		
+		Object object = session.getAttribute("signInedAdminMemberId");
+		
+		if (object == null) {
+			nextPage = "redirect:/admin/member/loginForm";
+			return nextPage;
+		}
 		
 		adminMemberService.setAdminApproval(a_m_no);
 		
@@ -154,6 +172,10 @@ public class AdminMemberController {
 		String nextPage = "/admin/member/modify_account_form";
 		
 		Object object = session.getAttribute("signInedAdminMemberId");
+		
+		if (object == null) {
+			return "redirect:/admin/member/loginForm";
+		}
 		
 		AdminMemberDto signInedAdmintMemberDto =
 				adminMemberService.midifyAccountForm(String.valueOf(object));

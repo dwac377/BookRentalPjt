@@ -22,15 +22,15 @@ public class UploadFileService {
 		String fileExtension = fileOriName.substring(
 				fileOriName.lastIndexOf("."), fileOriName.length());
 		
-		String uploadDir = "C:\\library\\upload\\";
+		File uploadDir = new File("/home/dwac377/songPjt/img");
 		
 		UUID uuid = UUID.randomUUID(); // uuid 파일명 생성
 		String uniqueName = uuid.toString().replace("-", ""); // 심미적 요소를 위한 uuid에서 - 빼기
 		
-		File saveFile = new File(uploadDir + uniqueName + fileExtension);
+		File saveFile = new File(uploadDir, uniqueName + fileExtension);
 		
-		if (!saveFile.exists()) 			
-			saveFile.mkdir();
+		if (!uploadDir.isDirectory() && !uploadDir.mkdirs() && !uploadDir.isDirectory())
+			return null;
 		
 		try {
 			
