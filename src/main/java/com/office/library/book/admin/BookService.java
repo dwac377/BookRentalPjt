@@ -2,12 +2,14 @@ package com.office.library.book.admin;
 
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.office.library.book.BookDto;
 
+import lombok.RequiredArgsConstructor;
+
 @Service
+@RequiredArgsConstructor
 public class BookService {
 	
 	final private String CLASS_NAME = "[BookService]";
@@ -20,10 +22,10 @@ public class BookService {
 	final static public int BOOK_MODIFY_SUCCES = 1;
 	final static public int BOOK_MODIFY_FALL = 0;
 	
-	@Autowired
-	public BookService(BookDao bookDao) {
-		this.bookDao = bookDao;
-	}
+//	@Autowired
+//	public BookService(BookDao bookDao) {
+//		this.bookDao = bookDao;
+//	}
 
 	public int registerBookConfirm(BookDto dto) {
 		
@@ -72,6 +74,18 @@ public class BookService {
 		System.out.println(CLASS_NAME.concat("modifyBookConfirm()"));	
 		
 		return bookDao.updateBook(dto);
+	}
+
+	public int deleteBookConfirm(int b_no) {
+		System.out.println(CLASS_NAME.concat("deleteBookConfirm()"));
+		
+		return bookDao.deleteBookByBNo(b_no);
+	}
+
+	public List<BookDto> getAllBooks() {
+		System.out.println(CLASS_NAME.concat("getAllBooks()"));
+		
+		return bookDao.selectAllBooks();
 	}
 
 

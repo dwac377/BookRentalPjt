@@ -9,7 +9,7 @@
 
 <jsp:include page="../../include/title.jsp"></jsp:include>
 
-<link rel="stylesheet" href="<c:url value='/resources/css/admin/find_password_result.css' />" type="text/css">	
+<link rel="stylesheet" href="<c:url value="/resources/css/admin/find_password_result.css" />" type="text/css">	
 
 </head>
 <body>
@@ -26,7 +26,7 @@
 
 			<div class="others">
 				
-				<a href="<c:url value='/admin/member/loginForm' />">로그인</a>
+				<a href="<c:url value="/admin/member/loginForm" />">로그인</a>
 			</div>
 		</div>
 	</section>

@@ -1,29 +1,28 @@
 package com.office.library.book.admin;
 
-import java.sql.ResultSet;
-import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.BeanPropertyRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
-import org.springframework.lang.Nullable;
 import org.springframework.stereotype.Repository;
 
 import com.office.library.book.BookDto;
 
+import lombok.RequiredArgsConstructor;
+
 @Repository
+@RequiredArgsConstructor
 public class BookDao {
 	
 	final private String CLASS_NAME = "[BookDao]";
 	final private JdbcTemplate jdbcTemplate;
 	
-	@Autowired
-	public BookDao(JdbcTemplate jdbcTemplate) {
-		this.jdbcTemplate = jdbcTemplate;
-	}
+//	@Autowired
+//	public BookDao(JdbcTemplate jdbcTemplate) {
+//		this.jdbcTemplate = jdbcTemplate;
+//	}
 //	중복 체크
 	public boolean isISBN(String b_isbn) {
 		System.out.println(CLASS_NAME.concat("isISBN()"));
@@ -115,7 +114,7 @@ public class BookDao {
 //		            bookDto.setB_isbn(rs.getString("b_isbn"));
 //		            bookDto.setB_call_number(rs.getString("b_call_number"));
 //		            bookDto.setB_rental_able(rs.getInt("b_rental_able"));
-//		            bookDto.setB_lag_date(rs.getString("b_leg_date"));
+//		            bookDto.setB_reg_date(rs.getString("b_reg_date"));
 //		            bookDto.setB_mod_date(rs.getString("b_mod_date"));
 //					return bookDto;
 //				}});
@@ -203,6 +202,38 @@ public class BookDao {
 		
 		return result;
 
+	}
+	public int deleteBookByBNo(int b_no) {
+		System.out.println(CLASS_NAME.concat("deleteBookByBNo()"));		
+
+		String sql = "delete from tbl_book where b_no = ?";
+		
+		int result = -1;
+		
+		try {
+			result = jdbcTemplate.update(sql, b_no);
+		} catch (Exception e) {
+			e.printStackTrace();
+			
+		}
+		
+		
+		return result;
+	}
+	public List<BookDto> selectAllBooks() {
+		System.out.println(CLASS_NAME.concat("selectAllBooks()"));
+
+		String sql = "select * from tbl_book order by b_reg_date desc, b_no desc";
+		
+		List<BookDto> bookDtos = new ArrayList<>();
+		
+		try {
+			RowMapper<BookDto> rowMapper = BeanPropertyRowMapper.newInstance(BookDto.class);
+			bookDtos = jdbcTemplate.query(sql, rowMapper);
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		return bookDtos;
 	}
 
 }

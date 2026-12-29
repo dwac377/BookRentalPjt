@@ -14,5 +14,6 @@
                                                    "other":  "on",
                                                    "strings":  "off"
                                                }
-               }
+            },
+            "java.compile.nullAnalysis.mode": "automatic"
 }

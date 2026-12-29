@@ -1,7 +1,8 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
 
-<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %><%-- 관리자 가입 정보를 입력받는다. 각 입력 요소의 name은 서버가 DTO에 값을 담을 때 사용할 이름이다. --%>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="library" tagdir="/WEB-INF/tags" %>
 <!DOCTYPE html>
 <html>
 <head>
@@ -9,8 +10,9 @@
 
 <jsp:include page="../../../include/title.jsp"></jsp:include>
 <%-- 브라우저가 /resources/css/admin/create_account_form.css를 GET으로 요청한다. 스프링의 /resources/** 설정이 이 CSS 파일을 제공한다. --%>
-<link rel="stylesheet" href="<c:url value='/resources/css/admin/search_book.css' />" type="text/css">	
+<link rel="stylesheet" href="<c:url value="/resources/css/admin/search_book.css" />" type="text/css">	
 
+<link rel="stylesheet" href="<c:url value="/resources/css/admin/book_cover.css" />">
 </head>
 <body>
 
@@ -34,7 +36,7 @@
 							<th>발행연도</th>
 							<th>ISBN</th>
 							<th>청구기호</th>
-							<th>대출가능</th>
+							<th>대출 가능 여부</th>
 						</tr>
 					</thead>
 
@@ -46,7 +48,8 @@
 										<c:param name="b_no" value="${item.b_no}" />
 									</c:url>
 
-									<a href="${detail_url}">
+									<a class="book-title" href="${detail_url}">
+										<library:bookCover book="${item}" />
 										<c:out value="${item.b_name}" />
 									</a>
 								</td>
@@ -56,19 +59,7 @@
 								<td>${item.b_publish_year}</td>
 								<td>${item.b_isbn}</td>
 								<td>${item.b_call_number}</td>
-								<td>									
-									<c:choose>
-										<c:when test="${item.b_rental_able eq '0'}">
-											대출 중											
-										</c:when>
-										<c:when test="${item.b_rental_able eq '1'}">
-											대출 가능
-										</c:when>
-										<c:otherwise>
-											대출 불가
-										</c:otherwise>
-									</c:choose>
-								</td>
+								<td>${item.rentalStatusLabel}</td>
 							</tr>
 						</c:forEach>
 					</tbody>

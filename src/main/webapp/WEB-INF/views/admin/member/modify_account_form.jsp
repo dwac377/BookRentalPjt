@@ -9,7 +9,7 @@
 
 <jsp:include page="../../include/title.jsp"></jsp:include>
 <%-- 브라우저가 /resources/css/admin/create_account_form.css를 GET으로 요청한다. 스프링의 /resources/** 설정이 이 CSS 파일을 제공한다. --%>
-<link rel="stylesheet" href="<c:url value='/resources/css/admin/modify_account_form.css' />" type="text/css">	
+<link rel="stylesheet" href="<c:url value="/resources/css/admin/modify_account_form.css" />" type="text/css">	
 <jsp:include page="../include/modify_account_form.jsp" />
 
 </head>
@@ -29,7 +29,7 @@
 				<%-- 이 폼의 action과 method를 합치면 POST /admin/member/modifyAccountConfirm이다. 
 					AdminMemberController.createAccountConfirm()이 가입 결과 화면을 선택한다. --%>
 				<form 
-				action="<c:url value='/admin/member/modifyAccountConfirm' />" 
+				action="<c:url value="/admin/member/modifyAccountConfirm" />" 
 				method="post" 
 				name="modify_account_form">
 

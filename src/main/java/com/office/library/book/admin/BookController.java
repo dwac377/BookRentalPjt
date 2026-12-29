@@ -4,7 +4,6 @@ import java.util.List;
 
 import javax.servlet.http.HttpSession;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -14,11 +13,16 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.ModelAndView;
 
+import com.office.library.admin.AdminHomeController;
 import com.office.library.book.BookDto;
 import com.office.library.book.admin.util.UploadFileService;
 
+import lombok.RequiredArgsConstructor;
+
+//@Controller("admin.BookController")
 @Controller
 @RequestMapping("/book/admin")
+@RequiredArgsConstructor
 public class BookController {
 
 	
@@ -26,11 +30,11 @@ public class BookController {
 	final private String CLASS_NAME = "[BookController]";
 	final private UploadFileService fileService;
 	
-	@Autowired
-	public BookController(BookService bookService, UploadFileService fileService) {
-		this.bookService = bookService;
-		this.fileService = fileService;
-	}
+//	@Autowired
+//	public BookController(BookService bookService, UploadFileService fileService) {
+//		this.bookService = bookService;
+//		this.fileService = fileService;
+//	}
 	
 //	도서 등록 양식
 	@GetMapping("/registerBookForm")
@@ -178,8 +182,28 @@ public class BookController {
 		if (object == null) 
 			return "redirect:/admin/member/loginForm";
 		
-		String nextPage = "admin/book/admin/delete_book_ok";
+		int result = bookService.deleteBookConfirm(b_no);
+		
+		if (result > 0) {
+			String nextPage = "admin/book/admin/delete_book_ok";
+			return nextPage;
+		}
+		
+		String nextPage = "admin/book/admin/delete_book_ng";
 		
 		return nextPage;
+	}
+	
+	@GetMapping("/getAllBooks")
+	public String getAllBooks(Model model) {
+		System.out.println(CLASS_NAME.concat("getAllBooks()"));
+		
+		String nextPage = "admin/book/admin/full_list_of_books";
+		
+		List<BookDto> bookDtos = bookService.getAllBooks();
+		model.addAttribute("bookDtos", bookDtos);
+		
+		return nextPage;
+		
 	}
 }

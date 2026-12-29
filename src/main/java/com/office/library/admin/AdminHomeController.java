@@ -13,10 +13,7 @@ public class AdminHomeController {
 		System.out.println("[AdminHomeController] home()");
 		String nextPage = "admin/home";
 		
-		return nextPage;
-		
-	
-		
+		return nextPage;	
 	}
 	
 	

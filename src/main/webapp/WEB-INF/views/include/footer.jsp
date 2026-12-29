@@ -4,7 +4,7 @@
     
 
 <%-- 브라우저가 /resources/css/include/footer.css를 GET으로 요청한다. 스프링의 /resources/** 설정이 이 CSS 파일을 제공한다. --%>
-<link rel="stylesheet" href="<c:url value='/resources/css/include/footer.css' />" type="text/css">
+<link rel="stylesheet" href="<c:url value="/resources/css/include/footer.css" />" type="text/css">
 
 <footer>
 		<div id="footer_wrap">		

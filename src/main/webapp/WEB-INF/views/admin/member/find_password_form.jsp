@@ -9,7 +9,7 @@
 
 <jsp:include page="../../include/title.jsp"></jsp:include>
 
-<link rel="stylesheet" href="<c:url value='/resources/css/admin/find_password_form.css' />" type="text/css">
+<link rel="stylesheet" href="<c:url value="/resources/css/admin/find_password_form.css" />" type="text/css">
 
 <jsp:include page="../include/find_password_form.jsp"></jsp:include>
 
@@ -29,7 +29,7 @@
 
 			<div class="find_password_form">
 				<form 
-				action="<c:url value='/admin/member/findPasswordConfirm' />" 
+				action="<c:url value="/admin/member/findPasswordConfirm" />" 
 				method="post" 
 				name="find_password_form">				
 					<input type="text" name="a_m_id" placeholder="관리자 아이디 입력"> <br>
@@ -42,8 +42,8 @@
 			</div>
 
 			<div class="others">				
-				<a href="<c:url value='/admin/member/createAccountForm' />">회원가입</a>				
-				<a href="<c:url value='/admin/member/loginForm' />">로그인></a>
+				<a href="<c:url value="/admin/member/createAccountForm" />">회원가입</a>				
+				<a href="<c:url value="/admin/member/loginForm" />">로그인></a>
 			</div>
 		</div>
 	</section>

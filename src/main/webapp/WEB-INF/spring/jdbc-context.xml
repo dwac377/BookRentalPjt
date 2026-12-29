@@ -17,11 +17,11 @@
 	      class="com.zaxxer.hikari.HikariDataSource"
 	      destroy-method="close">
       	
-      	<!-- mysql 연결 정보 -->
-      	 <property 
+      	<!-- mysql 연결 정보 for 로컬-->
+<!--    <property 
 	      	 name="driverClassName"
 	      	 value="com.mysql.cj.jdbc.Driver"/>
-      	 <property 
+      	  <property 
 	      	 name="jdbcUrl"
 	      	 value="jdbc:mysql://127.0.0.1:3306/db_library"/>
 	     <property 
@@ -29,7 +29,21 @@
                 value="#{mysqlClient['user']}"/>
 	     <property 
 	     	name="password"
-                value="#{mysqlClient['password']}"/>
+                value="#{mysqlClient['password']}"/> -->
+                
+       <!-- mysql 연결 정보 for 원격 우분투-->
+       <property 
+	      	 name="driverClassName"
+	      	 value="com.mysql.cj.jdbc.Driver"/>
+      	  <property 
+	      	 name="jdbcUrl"
+	      	 value="jdbc:mysql://192.168.56.101:3306/db_library?serverTimezone=Asia/Seoul"/>
+	     <property 
+	     	 name="username"
+           value="root"/>
+	     <property 
+	     	 name="password"
+          value="1234"/>
 	     	
 	     <!-- Connection pool 설정 -->	     
 	     <!-- 최대 커넥션 개수 -->

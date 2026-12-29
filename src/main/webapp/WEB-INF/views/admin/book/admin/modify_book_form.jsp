@@ -2,6 +2,7 @@
     pageEncoding="UTF-8"%>
 
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %><%-- 관리자 가입 정보를 입력받는다. 각 입력 요소의 name은 서버가 DTO에 값을 담을 때 사용할 이름이다. --%>
+<%@ taglib prefix="library" tagdir="/WEB-INF/tags" %>
 <!DOCTYPE html>
 <html>
 <head>
@@ -9,9 +10,10 @@
 
 <jsp:include page="../../../include/title.jsp"></jsp:include>
 <%-- 브라우저가 /resources/css/admin/create_account_form.css를 GET으로 요청한다. 스프링의 /resources/** 설정이 이 CSS 파일을 제공한다. --%>
-<link rel="stylesheet" href="<c:url value='/resources/css/admin/modify_book_form.css' />" type="text/css">	
+<link rel="stylesheet" href="<c:url value="/resources/css/admin/modify_book_form.css" />" type="text/css">	
 <jsp:include page="../../include/modify_book_form.jsp" />
 
+<link rel="stylesheet" href="<c:url value="/resources/css/admin/book_cover.css" />">
 </head>
 <body>
 
@@ -26,9 +28,10 @@
 			</div>
 
 			<div class="modify_book_form">
+				<library:bookCover book="${bookDto}" />
 				
 				<form 
-				action="<c:url value='/book/admin/modifyBookConfirm' />" 
+				action="<c:url value="/book/admin/modifyBookConfirm" />" 
 				method="post" 
 				name="modify_book_form"
 				enctype="multipart/form-data">

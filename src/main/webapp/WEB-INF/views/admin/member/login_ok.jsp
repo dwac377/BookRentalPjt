@@ -9,7 +9,7 @@
 
 <jsp:include page="../../include/title.jsp"></jsp:include>
 <%-- 브라우저가 /resources/css/admin/login_result.css를 GET으로 요청한다. 스프링의 /resources/** 설정이 이 CSS 파일을 제공한다. --%>
-<link rel="stylesheet" href="<c:url value='/resources/css/admin/login_result.css' />" type="text/css">	
+<link rel="stylesheet" href="<c:url value="/resources/css/admin/login_result.css" />" type="text/css">	
 
 </head>
 <body>
@@ -26,9 +26,9 @@
 
 			<div class="others">
 				<%-- 로그아웃 링크 → GET /admin/member/logoutConfirm → logoutConfirm()이 세션을 종료 → /admin으로 리다이렉트. --%>
-				<a href="<c:url value='/admin/member/logoutConfirm' />">로그아웃</a>
+				<a href="<c:url value="/admin/member/logoutConfirm" />">로그아웃</a>
 				<%-- 정보수정 링크는 GET /admin/member/modifyAccountForm을 요청한다. 현재 프로젝트에는 이 주소를 받는 컨트롤러 매핑이 없다. --%>
-				<a href="<c:url value='/admin/member/modifyAccountForm' />">정보수정</a>
+				<a href="<c:url value="/admin/member/modifyAccountForm" />">정보수정</a>
 			</div>
 		</div>
 	</section>

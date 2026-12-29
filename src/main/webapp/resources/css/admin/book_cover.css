@@ -1,0 +1,43 @@
+.book-cover {
+    display: block;
+    object-fit: contain;
+    margin: 0 auto;
+}
+
+.book-cover-empty {
+    display: inline-grid;
+    place-items: center;
+    background: #f1f3f5;
+    color: #52606d;
+    font-size: 0.75rem;
+}
+
+.book_list .book-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 8px;
+    text-align: left;
+}
+
+.book_list .book-cover,
+.book_list .book-cover-empty {
+    width: 48px;
+    height: 82px;
+    flex: none;
+    margin: 0;
+    text-align: center;
+}
+
+.book_detail .book-cover,
+.book_detail .book-cover-empty {
+    width: 100%;
+    height: 100%;
+}
+
+.modify_book_form .book-cover,
+.modify_book_form .book-cover-empty {
+    width: 96px;
+    height: 164px;
+    margin-bottom: 12px;
+}

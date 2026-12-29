@@ -9,7 +9,7 @@
 
 <jsp:include page="../../include/title.jsp"></jsp:include>
 <%-- 브라우저가 /resources/css/admin/create_account_form.css를 GET으로 요청한다. 스프링의 /resources/** 설정이 이 CSS 파일을 제공한다. --%>
-<link rel="stylesheet" href="<c:url value='/resources/css/admin/create_account_form.css' />" type="text/css">	
+<link rel="stylesheet" href="<c:url value="/resources/css/admin/create_account_form.css" />" type="text/css">	
 <%-- jsp:include가 입력 검사용 스크립트를 이 페이지에 포함한다. 버튼을 클릭하면 브라우저가 그 안의 loginForm()을 실행한다. --%><jsp:include page="../include/login_form.jsp" />
 
 </head>
@@ -28,7 +28,7 @@
 			<div class="login_form create_account_form">
 				<%-- 이 폼의 action과 method를 합치면 POST /admin/member/loginConfirm이다. AdminMemberController.loginConfirm()이 확인하고 성공·실패 화면을 선택한다. --%>
 				<form 
-				action="<c:url value='/admin/member/loginConfirm' />" 
+				action="<c:url value="/admin/member/loginConfirm" />" 
 				method="post" 
 				name="login_form">
 				
@@ -42,9 +42,9 @@
 
 			<div class="others login">
 				
-				<a href="<c:url value='/admin/member/findPasswordForm' />">비밀번호 찾기</a>
+				<a href="<c:url value="/admin/member/findPasswordForm" />">비밀번호 찾기</a>
 				<%-- 회원가입 링크 → GET /admin/member/createAccountForm → AdminMemberController.createAccountForm() → 가입 양식(create_account_form.jsp). --%>
-				<a href="<c:url value='/admin/member/createAccountForm' />">회원가입</a>
+				<a href="<c:url value="/admin/member/createAccountForm" />">회원가입</a>
 			</div>
 		</div>
 	</section>

@@ -9,7 +9,7 @@
 
 <jsp:include page="../../include/title.jsp"></jsp:include>
 <%-- 브라우저가 /resources/css/admin/create_account_result.css를 GET으로 요청한다. 스프링의 /resources/** 설정이 이 CSS 파일을 제공한다. --%>
-<link rel="stylesheet" href="<c:url value='/resources/css/admin/create_account_result.css' />" type="text/css">	
+<link rel="stylesheet" href="<c:url value="/resources/css/admin/create_account_result.css" />" type="text/css">	
 
 </head>
 <body>
@@ -26,7 +26,7 @@
 
 			<div class="login">
 				<%-- 로그인 링크 → GET /admin/member/loginForm → AdminMemberController.loginForm() → 로그인 양식(login_form.jsp). --%>
-				<a href="<c:url value='/admin/member/loginForm' />">로그인</a>
+				<a href="<c:url value="/admin/member/loginForm" />">로그인</a>
 			</div>
 		</div>
 	</section>

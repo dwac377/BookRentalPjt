@@ -12,7 +12,7 @@
 
 <jsp:include page="../include/title.jsp"></jsp:include>
 
-<link rel="stylesheet" href="<c:url value='/resources/css/admin/home.css' />" type="text/css">	
+<link rel="stylesheet" href="<c:url value="/resources/css/admin/home.css" />" type="text/css">	
 
 </head>
 <body>

@@ -6,14 +6,17 @@ import java.util.List;
 
 import javax.mail.internet.MimeMessage;
 
-import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.lang.NonNull;
 import org.springframework.mail.javamail.JavaMailSenderImpl;
 import org.springframework.mail.javamail.MimeMessageHelper;
 import org.springframework.mail.javamail.MimeMessagePreparator;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import lombok.RequiredArgsConstructor;
+
 @Service
+@RequiredArgsConstructor
 public class AdminMemberService implements IAdminMemberService{
 	
 	final private String CLASS_NAME = "[AdminMemberService] ";
@@ -27,15 +30,15 @@ public class AdminMemberService implements IAdminMemberService{
 	
 	final private JavaMailSenderImpl impl;
 	
-	@Autowired
-	public AdminMemberService(AdminMemberDao adminMemberDao,
-				PasswordEncoder passwordEncoder,
-				JavaMailSenderImpl impl) {
-		
-		this.adminMemberDao = adminMemberDao;
-		this.passwordEncoder = passwordEncoder;
-		this.impl = impl;
-	}
+//	@Autowired
+//	public AdminMemberService(AdminMemberDao adminMemberDao,
+//				PasswordEncoder passwordEncoder,
+//				JavaMailSenderImpl impl) {
+//		
+//		this.adminMemberDao = adminMemberDao;
+//		this.passwordEncoder = passwordEncoder;
+//		this.impl = impl;
+//	}
 	
 	
 	public int createAccountConfirm(AdminMemberDto dto) {
@@ -218,7 +221,7 @@ public class AdminMemberService implements IAdminMemberService{
 		final MimeMessagePreparator mimeMessagePreparator = new MimeMessagePreparator() {
 //	         익명 클래스
 	         @Override
-	         public void prepare(MimeMessage mimeMessage) throws Exception {
+	         public void prepare(@NonNull MimeMessage mimeMessage) throws Exception {
 	            final MimeMessageHelper mimeMessageHelper = new MimeMessageHelper(mimeMessage, true, "UTF-8");
 	            mimeMessageHelper.setTo("thdxovud321@gmail.com");
 //	            mimeMessageHelper.setTo(toMailAddr);

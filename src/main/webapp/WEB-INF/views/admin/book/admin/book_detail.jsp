@@ -1,7 +1,8 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
 
-<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %><%-- 관리자 가입 정보를 입력받는다. 각 입력 요소의 name은 서버가 DTO에 값을 담을 때 사용할 이름이다. --%>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="library" tagdir="/WEB-INF/tags" %>
 <!DOCTYPE html>
 <html>
 <head>
@@ -9,10 +10,11 @@
 
 <jsp:include page="../../../include/title.jsp"></jsp:include>
 
-<link rel="stylesheet" href="<c:url value='/resources/css/admin/book_detail.css' />" type="text/css">	
+<link rel="stylesheet" href="<c:url value="/resources/css/admin/book_detail.css" />" type="text/css">	
 
 <jsp:include page="../../include/book_detail.jsp" />
 
+<link rel="stylesheet" href="<c:url value="/resources/css/admin/book_cover.css" />">
 </head>
 <body>
 
@@ -30,7 +32,7 @@
 			<div class="book_detail">
 				<ul>
 					<li>
-						<img src="<c:url value="/libraryUploadImg/${bookDto.b_thumbnail}" />" alt="">
+						<library:bookCover book="${bookDto}" />
 					</li>
 					<li>
 						<table>
@@ -47,7 +49,7 @@
 								<td>${bookDto.b_publisher}</td>
 							</tr>
 							<tr>
-								<td>발행년월</td>
+								<td>발행연도</td>
 								<td>${bookDto.b_publish_year}</td>
 							</tr>
 							<tr>
@@ -59,25 +61,12 @@
 								<td>${bookDto.b_call_number}</td>
 							</tr>
 							<tr>
-								<td>대출여부</td>
-								<td>
-									<c:choose>
-										<c:when test="${bookDto.b_rental_able eq '0'}">
-											대출 가능											
-										</c:when>
-										<c:when test="${bookDto.b_rental_able eq '1'}">
-											대출 불가											
-										</c:when>
-
-										<c:otherwise>
-											대출 불가
-										</c:otherwise>
-									</c:choose>
-								</td>
+								<td>대출 가능 여부</td>
+								<td>${bookDto.rentalStatusLabel}</td>
 							</tr>
 							<tr>
 								<td>등록일</td>
-								<td>${bookDto.b_lag_date}</td>
+								<td>${bookDto.b_reg_date}</td>
 							</tr>
 							<tr>
 								<td>수정일</td>

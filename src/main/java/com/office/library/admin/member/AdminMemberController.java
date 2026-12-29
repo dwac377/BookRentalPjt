@@ -4,7 +4,6 @@ import java.util.List;
 
 import javax.servlet.http.HttpSession;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -13,18 +12,21 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.ModelAndView;
 
+import lombok.RequiredArgsConstructor;
+
 @Controller
 @RequestMapping("/admin/member")
+@RequiredArgsConstructor
 public class AdminMemberController {
 	
 	final private String CLASS_NAME = "[AdminMemberController] ";
 	
 	final private IAdminMemberService adminMemberService;
 	
-	@Autowired
-	public AdminMemberController(IAdminMemberService iadminMemberService) {
-		this.adminMemberService = iadminMemberService;
-	}
+//	@Autowired
+//	public AdminMemberController(IAdminMemberService iadminMemberService) {
+//		this.adminMemberService = iadminMemberService;
+//	}
 	
 
 //	@RequestMapping("/createAccountForm")
