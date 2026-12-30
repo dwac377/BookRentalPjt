@@ -2,7 +2,6 @@
     pageEncoding="UTF-8"%>
 
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-<%@ taglib prefix="library" tagdir="/WEB-INF/tags" %>
 <!DOCTYPE html>
 <html>
 <head>
@@ -14,7 +13,6 @@
 
 <jsp:include page="../../include/book_detail.jsp" />
 
-<link rel="stylesheet" href="<c:url value="/resources/css/admin/book_cover.css" />">
 </head>
 <body>
 
@@ -32,7 +30,7 @@
 			<div class="book_detail">
 				<ul>
 					<li>
-						<library:bookCover book="${bookDto}" />
+						<img src="<c:url value='/libraryUploadImg/${bookDto.b_thumbnail}' />" alt="도서 표지">
 					</li>
 					<li>
 						<table>

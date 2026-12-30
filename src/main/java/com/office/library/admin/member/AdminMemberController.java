@@ -1,5 +1,6 @@
 package com.office.library.admin.member;
 
+import java.nio.channels.SeekableByteChannel;
 import java.util.List;
 
 import javax.servlet.http.HttpSession;
@@ -97,7 +98,8 @@ public class AdminMemberController {
 		
 		String nextPage = "redirect:/admin";
 		
-		session.invalidate();
+//		session.invalidate();
+		session.removeAttribute("signInedAdminMemberId");
 		
 		return nextPage;
 	}

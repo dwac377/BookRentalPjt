@@ -79,5 +79,19 @@ public class UserMemberController {
 		return nextPage;
 	}
 	
+	@GetMapping("/logoutConfirm")
+	public String logoutConfirm(HttpSession session) {
+		
+		System.out.println(CLASS_NAME.concat("loginConfirm()"));
+		
+		String nextPage = "redirect:/";
+		
+//		session.invalidate();
+		session.removeAttribute("signInedUserMemberId");
+		
+		return nextPage;
+		
+	}
+	
 
 }

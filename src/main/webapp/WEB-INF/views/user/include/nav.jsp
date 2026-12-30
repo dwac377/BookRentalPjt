@@ -35,12 +35,10 @@
 			%>
 							
 			<div class="search">
-				<form action="<c:url value="/book/user/searchBookConfirm" />" method="get" name="search_book_form">
-				
+				<form action="<c:url value="/book/user/searchBookConfirm" />" method="get" name="search_book_form">				
 					<input type="text" name="b_name" placeholder="찾으시려는 책 이름을 입력하세요">
-					<input type="button" name="search" value="검색하기" onclick="searchBookForm();">
-				
+					<input type="button" name="search" value="검색하기" onclick="searchBookForm();">				
 				</form>
-			</div>					
+			</div>			
 		</div>	
 	</nav>

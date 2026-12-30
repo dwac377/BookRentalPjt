@@ -1,6 +1,6 @@
 # 도서 표지 연결
 
-2026-12-29 확인. `WEB-INF/tags/bookCover.tag`는 `tbl_book.b_thumbnail`에 저장된 파일명을 사용한다. `src/main/webapp/resources/img/books/`에 같은 이름의 파일이 있으면 그 표지를 표시한다. 새로 업로드한 파일은 기존 `/libraryUploadImg/` 경로로 불러온다. 표지가 없으면 ‘표지 없음’을 표시한다.
+2026-12-30 확인. 관리자와 사용자 도서 상세 화면은 `tbl_book.b_thumbnail`에 저장된 파일명을 사용해 `/libraryUploadImg/` 경로에서 도서 표지를 직접 불러온다.
 
 도서명 링크는 민음사에서 해당 판본을 확인한 페이지다.
 

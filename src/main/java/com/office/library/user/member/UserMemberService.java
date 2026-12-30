@@ -5,6 +5,8 @@ import org.springframework.mail.javamail.JavaMailSenderImpl;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import com.office.library.book.BookDto;
+
 @Service
 public class UserMemberService implements IUserMemberService{
 	
@@ -68,6 +70,14 @@ public class UserMemberService implements IUserMemberService{
 			System.out.println("로그인 실패");
 		}
 		return null;
+	}
+
+	public int getUserMemberNo(String u_m_id) {
+		
+		UserMemberDto selectedUserMemberDto = 
+				dao.selectUserByUMId(u_m_id);
+		
+		return selectedUserMemberDto.getU_m_no();
 	}
 
 

@@ -2,7 +2,6 @@
     pageEncoding="UTF-8"%>
 
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-<%@ taglib prefix="library" tagdir="/WEB-INF/tags" %>
 <!DOCTYPE html>
 <html>
 <head>
@@ -12,7 +11,6 @@
 <%-- 브라우저가 /resources/css/admin/create_account_form.css를 GET으로 요청한다. 스프링의 /resources/** 설정이 이 CSS 파일을 제공한다. --%>
 <link rel="stylesheet" href="<c:url value="/resources/css/admin/full_list_of_books.css" />" type="text/css">	
 
-<link rel="stylesheet" href="<c:url value="/resources/css/admin/book_cover.css" />">
 </head>
 <body>
 
@@ -48,8 +46,7 @@
 										<c:param name="b_no" value="${item.b_no}" />
 									</c:url>
 
-									<a class="book-title" href="${detail_url}">
-										<library:bookCover book="${item}" />
+									<a href="${detail_url}">
 										<c:out value="${item.b_name}" />
 									</a>
 								</td>
